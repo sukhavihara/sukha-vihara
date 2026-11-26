@@ -7,6 +7,7 @@
 <meta name="description" content="Which of the nine TCM body constitutions are you? A free, private 3-minute test based on China's national standard GB/T 46939—2025.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400;500&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Work+Sans:wght@300;400;500&family=Noto+Serif+SC:wght@300;400&display=swap">
 <style>
 /* Layout: quiz-landing structure (centred hero → trust badges → start card → nine type cards → how it works),
@@ -363,19 +364,53 @@ main#quiz,main#result{padding-top:76px}
   .hero2 h1{font-size:clamp(26px,7vw,34px)}.h2-text{max-width:100%}
   .hero-band{align-items:flex-end}
 }
+
+/* ===== Unified header + footer (matches www.sukhavihara.com homepage) ===== */
+nav#topnav,nav#topnav.scrolled{position:fixed;top:0;left:0;right:0;z-index:50;height:auto;padding:env(safe-area-inset-top,0px) 0 0;display:block;background:#3f3029;border:0;backdrop-filter:none}
+.sv-announce{background:#3a2c23;color:#e9dfd0;text-align:center;font-family:'Jost',sans-serif;font-size:11.5px;letter-spacing:.06em;padding:8px 16px;font-weight:300}
+.sv-bar{max-width:1240px;margin:0 auto;padding:0 36px;height:60px;display:flex;align-items:center;gap:36px}
+nav#topnav .nav-home.sv-logo,nav#topnav.scrolled .nav-home.sv-logo{opacity:1;font-family:'Marcellus',Georgia,serif;font-size:19px;letter-spacing:.32em;color:#f8f4ec;white-space:nowrap;font-weight:400}
+nav#topnav .nav-links{display:flex;gap:26px;align-items:center}
+nav#topnav .nav-links a,nav#topnav.scrolled .nav-links a{font-family:'Jost',sans-serif;font-size:13px;letter-spacing:.02em;text-transform:none;font-weight:400;color:rgba(248,244,236,.92)}
+nav#topnav .nav-links a:hover,nav#topnav .nav-links a[aria-current],nav#topnav.scrolled .nav-links a:hover,nav#topnav.scrolled .nav-links a[aria-current]{color:#fff;text-decoration:underline;text-underline-offset:5px}
+.sv-icons{margin-left:auto;display:flex;gap:20px}
+.sv-icons svg{width:19px;height:19px;stroke:#f8f4ec;fill:none;stroke-width:1.4}
+main#quiz,main#result{padding-top:100px}
+.hero2{padding-top:150px}
+.sv-footer{background:#3f3029;color:#d9cdbd;font-family:'Jost',sans-serif;font-size:13.5px;font-weight:300;border-top:2px solid #a6855a;padding:0}
+.sv-fwrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:34px;padding:60px 36px 36px}
+.sv-flogo{display:block;font-family:'Marcellus',Georgia,serif;font-size:17px;letter-spacing:.32em;color:#f8f4ec;margin-bottom:14px}
+.sv-footer h4{font-family:'Jost',sans-serif;font-weight:500;font-size:13px;color:#f8f4ec;margin-bottom:12px;letter-spacing:0}
+.sv-footer ul{list-style:none;margin:0;padding:0}
+.sv-footer li{margin:6px 0}
+.sv-footer a{color:#d9cdbd}.sv-footer a:hover{color:#fff}
+.sv-fsocial{display:flex;gap:14px;margin-top:18px}
+.sv-fsocial svg{width:18px;height:18px;stroke:#d9cdbd;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.sv-fpriv{max-width:1240px;margin:0 auto;padding:0 36px 22px}
+.sv-fpriv .priv{color:#b8a898}
+.sv-copy{border-top:1px solid #5a4a3f;text-align:center;padding:18px;font-size:11.5px;color:#b8a898;letter-spacing:.04em}
+@media (max-width:980px){nav#topnav .nav-links a:not(#navTest){display:none}}
+@media (max-width:760px){.sv-bar{padding:0 20px;gap:18px}nav#topnav .nav-home.sv-logo{font-size:15px;letter-spacing:.24em}.sv-icons{gap:14px}.sv-fwrap{grid-template-columns:1fr 1fr;padding:48px 20px 24px}.sv-fpriv{padding:0 20px 20px}}
+@media (max-width:420px){nav#topnav .nav-links{display:none}}
 </style>
 </head>
 <body style="margin:0">
 <nav id="topnav">
-  <a class="nav-home" href="https://sukhavihara.com/" aria-label="Sukha Vihara home">Sukha Vihara</a>
-  <div class="nav-links">
-    <a href="#start" id="navTest" aria-current="page">Discover Your Body</a>
-    <a href="https://sukhavihara.com/#philosophy">Philosophy</a>
-    <a href="https://shop.sukhavihara.com/">Rituals</a>
-    <a href="https://sukhavihara.com/journal.html">Journal</a>
-    <a href="https://shop.sukhavihara.com/collections/all">Collections</a>
-    <a href="https://sukhavihara.com/#philosophy">Sanctuary</a>
-    <a class="nav-cart" href="https://shop.sukhavihara.com/cart" aria-label="Cart"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></a>
+  <div class="sv-announce">Worldwide shipping &nbsp;|&nbsp; 14-day returns</div>
+  <div class="sv-bar">
+    <a class="nav-home sv-logo" href="https://www.sukhavihara.com/" aria-label="Sukha Vihara home">SUKHA VIHARA</a>
+    <div class="nav-links">
+      <a href="https://shop.sukhavihara.com/collections/all">Shop All</a>
+      <a href="https://www.sukhavihara.com/#rituals">By Ritual</a>
+      <a href="#start" id="navTest" aria-current="page">Take Our Quiz</a>
+      <a href="https://www.sukhavihara.com/journal.html">Journal</a>
+      <a href="https://www.sukhavihara.com/#story">About</a>
+    </div>
+    <div class="sv-icons">
+      <a href="https://shop.sukhavihara.com/account" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
+      <a href="https://shop.sukhavihara.com/search" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a>
+      <a class="nav-cart" href="https://shop.sukhavihara.com/cart" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg></a>
+    </div>
   </div>
 </nav>
 
@@ -474,13 +509,46 @@ main#quiz,main#result{padding-top:76px}
 <!-- RESULT -->
 <main id="result" hidden><div class="wrap" id="resultInner"></div></main>
 
-<footer>
-  <div class="wrap">
-    <div class="foot">
-      <div><p class="foot-name">Sukha Vihara</p><p class="foot-desc">Eastern wellness rituals, reimagined for the modern woman. A softer end to the day.</p></div>
-      <div class="foot-links"><a href="https://sukhavihara.com/">Home</a><a href="https://shop.sukhavihara.com/">Shop</a><a href="https://www.instagram.com/sukhavihara0">Instagram</a><a href="https://www.tiktok.com/@sukhavihara">TikTok</a></div>
+<footer class="sv-footer">
+  <div class="sv-fwrap">
+    <div>
+      <span class="sv-flogo">SUKHA VIHARA</span>
+      <p>Ancient Eastern Wisdom, Made for Modern Life.</p>
+      <div class="sv-fsocial"><a href="https://www.instagram.com/sukhavihara0/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r=".6" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@sukhavihara" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 4c.4 2.4 2 4 4.5 4.3"/></svg></a><a href="https://www.pinterest.com/sukhavihara" target="_blank" rel="noopener" aria-label="Pinterest"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M11.2 9.2c-.6 2.6-1.6 6.6-2 8.8M10.4 13c.3 1 1.2 1.6 2.3 1.5 2-.2 3.2-2 3-4.2-.2-2-2-3.3-4.1-3.1-2.4.2-3.8 2-3.6 3.9.1.7.4 1.2.8 1.5"/></svg></a><a href="https://www.facebook.com/p/Sukha-Vihara-61590780419756/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 20v-7h2.4l.4-2.8h-2.8V8.5c0-.8.3-1.4 1.4-1.4h1.5V4.6c-.3 0-1.2-.1-2.2-.1-2.2 0-3.6 1.3-3.6 3.7v2h-2.4V13h2.4v7"/></svg></a><a href="https://www.youtube.com/@sukhavihara" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="12" rx="3.5"/><path d="M10.5 9.5v5l4.3-2.5z"/></svg></a></div>
     </div>
-    <details class="priv" id="privacy">
+    <div>
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="https://shop.sukhavihara.com/collections/all">All Products</a></li>
+        <li><a href="https://shop.sukhavihara.com/collections/quiet-mornings">Quiet Mornings</a></li>
+        <li><a href="https://shop.sukhavihara.com/collections/facial-release">Facial Release</a></li>
+        <li><a href="https://shop.sukhavihara.com/collections/body-poise">Body Poise</a></li>
+        <li><a href="https://shop.sukhavihara.com/collections/evening-restoration">Evening Restoration</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Learn</h4>
+      <ul>
+        <li><a href="https://www.sukhavihara.com/discover-your-body">Body Type Quiz</a></li>
+        <li><a href="https://shop.sukhavihara.com/pages/daily-tcm-self-care-rituals">Daily Self-Care Rituals</a></li>
+        <li><a href="https://shop.sukhavihara.com/pages/tcm-self-care-tools-guide">Self-Care Tools Guide</a></li>
+        <li><a href="https://shop.sukhavihara.com/pages/nine-tcm-body-constitutions">Nine Body Constitutions</a></li>
+        <li><a href="https://www.sukhavihara.com/journal.html">Journal</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="https://www.tiktok.com/@sukhavihara">TikTok</a></li>
+        <li><a href="https://www.instagram.com/sukhavihara0/">Instagram</a></li>
+        <li><a href="https://www.pinterest.com/sukhavihara">Pinterest</a></li>
+        <li><a href="https://www.facebook.com/p/Sukha-Vihara-61590780419756/">Facebook</a></li>
+        <li><a href="https://www.youtube.com/@sukhavihara">YouTube</a></li>
+        <li><a href="https://shop.sukhavihara.com/pages/contact">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="sv-fpriv"><details class="priv" id="privacy">
       <summary>Privacy</summary>
       <div>
         <p>The constitution test runs entirely in your browser. Your answers and results are not sent to Sukha Vihara or anyone else, and we do not store them on any server.</p>
@@ -488,9 +556,8 @@ main#quiz,main#result{padding-top:76px}
         <p>This page does not use advertising or tracking pixels on the test or results. The test is intended for adults aged 18 and over.</p>
         <p>The test is for self-reflection and education. It is not a medical diagnosis.</p>
       </div>
-    </details>
-    <div class="foot-bottom"><span>© 2026 Sukha Vihara</span><span>Return · Ritual · Sanctuary</span></div>
-  </div>
+    </details></div>
+  <div class="sv-copy">© 2026 Sukha Vihara. All rights reserved.</div>
 </footer>
 
 <script>
